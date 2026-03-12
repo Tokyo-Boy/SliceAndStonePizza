@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard | Slice & Stone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f4f4f4; padding: 40px; }
+        .dashboard-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        h1 { color: #ff4d00; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .order-info { margin: 20px 0; background: #fafafa; padding: 15px; border-radius: 8px; border-left: 5px solid #ff4d00; }
+        .controls { display: flex; flex-direction: column; gap: 10px; }
+        select, button { padding: 12px; border-radius: 5px; border: 1px solid #ddd; font-family: inherit; }
+        button { background: #121212; color: white; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        button:hover { background: #ff4d00; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-card">
+    <h1>Staff Portal</h1>
+    <div id="no-orders">No active orders right now.</div>
+    
+    <div id="order-display" style="display: none;">
+        <div class="order-info">
+            <p><strong>Order ID:</strong> <span id="staff-order-id"></span></p>
+            <p><strong>Items:</strong> <span id="staff-items"></span></p>
+            <p><strong>Address:</strong> <span id="staff-address"></span></p>
+        </div>
+
+        <div class="controls">
+            <label>Assign Delivery Driver:</label>
+            <select id="staff-courier" onchange="updateDriver()">
+                <option value="Assigning...">Select a Driver</option>
+                <option value="Marco Rossi">Marco Rossi</option>
+                <option value="Sofia Chen">Sofia Chen</option>
+                <option value="Leo Miller">Leo Miller</option>
+            </select>
+
+            <label>Update Order Status:</label>
+            <button onclick="updateStatus(2)">Move to: In Oven</button>
+            <button onclick="updateStatus(3)">Move to: Out for Delivery</button>
+            <button onclick="updateStatus(4)">Mark as: Delivered</button>
+            <button style="background: #e74c3c;" onclick="clearOrder()">Clear/Archive Order</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function refreshDashboard() {
+        const order = JSON.parse(localStorage.getItem('activeOrder'));
+        const display = document.getElementById('order-display');
+        const empty = document.getElementById('no-orders');
+
+        if (order) {
+            display.style.display = 'block';
+            empty.style.display = 'none';
+            document.getElementById('staff-order-id').innerText = order.id;
+            document.getElementById('staff-items').innerText = order.items;
+            document.getElementById('staff-address').innerText = order.address;
+            document.getElementById('staff-courier').value = order.courier;
+        } else {
+            display.style.display = 'none';
+            empty.style.display = 'block';
+        }
+    }
+
+    function updateDriver() {
+        const order = JSON.parse(localStorage.getItem('activeOrder'));
+        if(!order) return;
+        const courierNames = {
+            "Marco Rossi": "https://i.pravatar.cc/150?u=marco",
+            "Sofia Chen": "https://i.pravatar.cc/150?u=sofia",
+            "Leo Miller": "https://i.pravatar.cc/150?u=leo"
+        };
+        order.courier = document.getElementById('staff-courier').value;
+        order.courierImg = courierNames[order.courier] || "https://i.pravatar.cc/150?u=none";
+        localStorage.setItem('activeOrder', JSON.stringify(order));
+    }
+
+    function updateStatus(num) {
+        const order = JSON.parse(localStorage.getItem('activeOrder'));
+        if(!order) return;
+        order.status = num;
+        localStorage.setItem('activeOrder', JSON.stringify(order));
+        // Alert removed for cleaner UX
+    }
+
+    function clearOrder() {
+        localStorage.removeItem('activeOrder');
+        refreshDashboard();
+    }
+
+    setInterval(refreshDashboard, 2000);
+    refreshDashboard();
+</script>
+</body>
+</html>

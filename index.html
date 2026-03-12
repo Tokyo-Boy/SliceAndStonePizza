@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slice & Stone | Modern Artisan Pizza</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #ff4d00;
+            --dark: #121212;
+            --light: #f9f9f9;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: transparent;
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(18, 18, 18, 0.98);
+            padding: 1rem 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-nav {
+            background: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+        }
+
+        #nav-check { display: none; }
+        .nav-toggler { display: none; cursor: pointer; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 10vw, 6rem);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-main {
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        /* Experience Section (Replacing Pizza Grid) */
+        .experience {
+            padding: 100px 10%;
+            background: white;
+            text-align: center;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .exp-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .exp-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: #fff5f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        /* Full Width CTA */
+        .story-cta {
+            background: var(--dark);
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .story-image {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&q=80&w=1000') center/cover;
+        }
+
+        .story-text {
+            flex: 1;
+            padding: 5% 10%;
+            min-width: 300px;
+        }
+
+        .story-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: #777;
+            padding: 80px 10% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 { color: white; margin-bottom: 1.5rem; letter-spacing: 1px; }
+        .footer-col p { margin-bottom: 0.5rem; font-size: 0.9rem; }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #222;
+            padding-top: 2rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- MOBILE NAV --- */
+        @media (max-width: 992px) {
+            .nav-toggler {
+                display: block;
+                z-index: 1001;
+            }
+
+            .nav-toggler span, .nav-toggler span::before, .nav-toggler span::after {
+                display: block;
+                background: white;
+                height: 2px;
+                width: 25px;
+                position: relative;
+                transition: var(--transition);
+            }
+            .nav-toggler span::before { content: ""; top: 8px; position: absolute; }
+            .nav-toggler span::after { content: ""; top: -8px; position: absolute; }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+            }
+
+            .nav-links a { margin: 1.5rem 0; font-size: 1.5rem; }
+
+            #nav-check:checked ~ .nav-links { right: 0; }
+            #nav-check:checked ~ .nav-toggler span { background: transparent; }
+            #nav-check:checked ~ .nav-toggler span::before { transform: rotate(45deg); top: 0; }
+            #nav-check:checked ~ .nav-toggler span::after { transform: rotate(-45deg); top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="logo">SLICE<span>&</span>STONE</div>
+        
+        <input type="checkbox" id="nav-check">
+        <label for="nav-check" class="nav-toggler">
+            <span></span>
+        </label>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="story.html">Our Story</a>
+            <a href="order.html" class="btn-nav">Order Now</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>The Art of<br>The Crust</h1>
+            <p>A modern sanctuary for pizza purists. Hand-stretched, wood-fired, and served in an atmosphere designed for connection.</p>
+            <a href="#experience" class="btn-main">Discover More</a>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <h2 style="font-family: 'Playfair Display'; font-size: 3rem;">Beyond the Box</h2>
+        <p style="max-width: 600px; margin: 0 auto; color: #888;">We believe pizza is more than a quick meal; it's a centuries-old craft that deserves respect and the finest ingredients.</p>
+        
+        <div class="experience-grid">
+            <div class="exp-item">
+                <div class="icon-circle">🔥</div>
+                <h3>The 900° Heat</h3>
+                <p>Our custom-built stone ovens flash-sear the dough in 90 seconds, locking in moisture and creating that signature charred bubble.</p>
+            </div>
+            <div class="exp-item">
+                <div class="icon-circle">🌾</div>
+                <h3>Ancient Grains</h3>
+                <p>We use a proprietary blend of local flours and a 48-hour cold fermentation process for a crust that's light and easy to digest.</p>
+            </div>
+            <div class="exp-item">
+                <div class="icon-circle">🍷</div>
+                <h3>Curated Vibe</h3>
+                <p>From the industrial-chic interior to our hand-picked wine pairings, every detail is designed for your evening out.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-cta" id="story">
+        <div class="story-image"></div>
+        <div class="story-text">
+            <h2>Born in the Fire</h2>
+            <p>Founded by three chefs with a passion for traditional Italian methods and modern culinary science. We don't just make pizza—we honor the stone.</p>
+            <br>
+            <a href="#" style="color: var(--primary); text-decoration: none; font-weight: bold; border-bottom: 2px solid var(--primary);">READ OUR FULL STORY →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 1rem;">SLICE<span>&</span>STONE</div>
+                <p>Redefining the artisan pizza experience through heat, heritage, and heart.</p>
+            </div>
+            <div class="footer-col">
+                <h4>VISIT</h4>
+                <p>123 Artisan Way</p>
+                <p>Brooklyn, NY 11201</p>
+                <p>718-555-0123</p>
+            </div>
+            <div class="footer-col">
+                <h4>HOURS</h4>
+                <p>Tue - Thu: 5pm - 10pm</p>
+                <p>Fri - Sun: 12pm - 11pm</p>
+            </div>
+            <div class="footer-col">
+                <h4>FOLLOW</h4>
+                <p>Instagram</p>
+                <p>Facebook</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 Slice & Stone. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Close Mobile Menu on Click
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navCheck = document.getElementById('nav-check');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navCheck.checked = false;
+            });
+        });
+    </script>
+</body>
+</html>

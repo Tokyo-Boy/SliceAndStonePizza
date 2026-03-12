@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Slice & Stone</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff4d00;
+            --dark: #121212;
+            --light: #f9f9f9;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: var(--dark);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: bold; letter-spacing: 2px; text-decoration: none; color: white; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav { background: var(--primary); padding: 0.8rem 1.8rem; border-radius: 4px; }
+
+        /* Hamburger Logic */
+        #nav-check { display: none; }
+        .nav-toggler { display: none; cursor: pointer; }
+
+        /* --- HEADER --- */
+        .about-header {
+            padding: 160px 5% 80px;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .about-header h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 20px; }
+        .about-header p { max-width: 700px; margin: 0 auto; color: #666; font-size: 1.1rem; }
+
+        /* --- PROCESS GRID --- */
+        .process-section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .process-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 400px;
+        }
+
+        .process-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .process-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 30px;
+            color: white;
+        }
+
+        .process-card:hover img { transform: scale(1.1); }
+
+        /* --- FOUNDER SECTION --- */
+        .founder-spotlight {
+            background: var(--dark);
+            color: white;
+            padding: 100px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .founder-img {
+            width: 400px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .founder-text { max-width: 500px; }
+        .founder-text h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 20px; color: var(--primary); }
+        .founder-text blockquote {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            border-left: 3px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: white; padding: 60px 5%; text-align: center; border-top: 1px solid #222; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; }
+        .footer-links a { color: #999; text-decoration: none; margin: 0 15px; font-size: 0.9rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+
+        /* --- RESPONSIVE / HAMBURGER --- */
+        @media (max-width: 992px) {
+            .nav-toggler { display: block; z-index: 1001; }
+            .nav-toggler span, .nav-toggler span::before, .nav-toggler span::after {
+                display: block; background: white; height: 2px; width: 25px; position: relative; transition: var(--transition);
+            }
+            .nav-toggler span::before { content: ""; top: 8px; position: absolute; }
+            .nav-toggler span::after { content: ""; top: -8px; position: absolute; }
+            
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--dark); flex-direction: column; justify-content: center;
+                transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+            }
+            .nav-links a { margin: 1.5rem 0; font-size: 1.5rem; }
+            #nav-check:checked ~ .nav-links { right: 0; }
+            
+            #nav-check:checked ~ .nav-toggler span { background: transparent; }
+            #nav-check:checked ~ .nav-toggler span::before { transform: rotate(-45deg); top: 0; }
+            #nav-check:checked ~ .nav-toggler span::after { transform: rotate(45deg); top: 0; }
+
+            .process-grid { grid-template-columns: 1fr; }
+            .founder-spotlight { flex-direction: column; text-align: center; gap: 40px; }
+            .founder-img { width: 100%; height: auto; max-width: 400px; }
+            .founder-text blockquote { border-left: none; padding-left: 0; }
+            .about-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">SLICE<span>&</span>STONE</a>
+        
+        <input type="checkbox" id="nav-check">
+        <label for="nav-check" class="nav-toggler"><span></span></label>
+        
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="story.html">Our Story</a>
+            <a href="order.html" class="btn-nav">Order Now</a>
+        </nav>
+    </header>
+
+    <section class="about-header">
+        <h1>High Heat. Low Ego.</h1>
+        <p>At Slice & Stone, we don't believe in "fast food." We believe in fire, fermentation, and the fine art of the perfect circle.</p>
+    </section>
+
+    <section class="process-section">
+        <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem; text-align: center;">The Elements</h2>
+        <div class="process-grid">
+            <div class="process-card">
+                <img src="images/dough.webp" alt="Dough Prep">
+                <div class="process-overlay">
+                    <h3>01. The Flour</h3>
+                    <p>Double-zero organic flour, hydrated at 70% for a light, digestible finish.</p>
+                </div>
+            </div>
+            <div class="process-card">
+                <img src="images/oven.webp" alt="Wood Fire">
+                <div class="process-overlay">
+                    <h3>02. The Fire</h3>
+                    <p>100% kiln-dried oak wood. No gas, no shortcuts, just pure heat.</p>
+                </div>
+            </div>
+            <div class="process-card">
+                <img src="images/pizza.webp" alt="Toppings">
+                <div class="process-overlay">
+                    <h3>03. The Stone</h3>
+                    <p>Biscotto stone floors directly from Italy for that perfect bottom char.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="founder-spotlight">
+        <img src="images/owner.webp" alt="Arjun Varma" class="founder-img">
+        <div class="founder-text">
+            <h2>The Visionary</h2>
+            <blockquote>
+                "A pizza is only as good as the hands that stretch it and the wood that fires it."
+            </blockquote>
+            <p><strong>Arjun Varma</strong> founded Slice & Stone with a singular mission: to strip away the pretension of gourmet dining and replace it with the honest, raw power of wood-fired cooking.</p>
+            <p style="margin-top: 20px;">Under Arjun's leadership, our kitchen has become a laboratory of flavor, where traditional Italian foundations meet the bold, seasonal produce of our local farmers.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">SLICE<span>&</span>STONE</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="story.html">Our Story</a>
+            <a href="order.html">Order Now</a>
+        </div>
+        <p style="color: #666; font-size: 0.8rem; margin-top: 20px;">&copy; 2026 Slice & Stone Artisan Pizzeria. Built for the fire.</p>
+    </footer>
+
+</body>
+</html>

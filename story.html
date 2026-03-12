@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Slice & Stone</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff4d00;
+            --dark: #121212;
+            --light: #f9f9f9;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: var(--dark);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: bold; letter-spacing: 2px; text-decoration: none; color: white; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav { background: var(--primary); padding: 0.8rem 1.8rem; border-radius: 4px; }
+
+        /* Hamburger Logic */
+        #nav-check { display: none; }
+        .nav-toggler { display: none; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .story-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 10px; }
+        .hero-content p { font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; color: var(--primary); font-weight: 600; }
+
+        /* --- CONTENT SECTIONS --- */
+        .content-wrapper { max-width: 1100px; margin: 80px auto; padding: 0 5%; }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .story-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px; color: var(--dark); }
+        .story-text p { margin-bottom: 20px; color: #555; font-size: 1.05rem; }
+
+        .story-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 20px 20px 0px var(--primary);
+        }
+
+        /* --- VALUES SECTION --- */
+        .values-section {
+            background: var(--light);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+        }
+
+        .value-card { padding: 30px; background: white; border-radius: 12px; transition: var(--transition); }
+        .value-card:hover { transform: translateY(-10px); }
+        .value-card h3 { font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 1.5rem; }
+        .value-card p { color: #777; font-size: 0.95rem; }
+        .icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; display: block; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: white; padding: 60px 5%; text-align: center; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a { color: #999; text-decoration: none; margin: 0 15px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+
+        /* --- RESPONSIVE / HAMBURGER --- */
+        @media (max-width: 992px) {
+            .nav-toggler { display: block; z-index: 1001; }
+            .nav-toggler span, .nav-toggler span::before, .nav-toggler span::after {
+                display: block; background: white; height: 2px; width: 25px; position: relative; transition: var(--transition);
+            }
+            .nav-toggler span::before { content: ""; top: 8px; position: absolute; }
+            .nav-toggler span::after { content: ""; top: -8px; position: absolute; }
+            
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--dark); flex-direction: column; justify-content: center;
+                transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+            }
+            .nav-links a { margin: 1.5rem 0; font-size: 1.5rem; }
+            #nav-check:checked ~ .nav-links { right: 0; }
+            
+            /* Animate hamburger to X */
+            #nav-check:checked ~ .nav-toggler span { background: transparent; }
+            #nav-check:checked ~ .nav-toggler span::before { transform: rotate(-45deg); top: 0; }
+            #nav-check:checked ~ .nav-toggler span::after { transform: rotate(45deg); top: 0; }
+
+            .story-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .story-image img { box-shadow: 10px 10px 0px var(--primary); height: 400px; }
+            .story-grid:nth-child(even) .story-text { order: 2; }
+            .story-grid:nth-child(even) .story-image { order: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">SLICE<span>&</span>STONE</a>
+        
+        <input type="checkbox" id="nav-check">
+        <label for="nav-check" class="nav-toggler"><span></span></label>
+        
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="story.html">Our Story</a>
+            <a href="order.html" class="btn-nav">Order Now</a>
+        </nav>
+    </header>
+
+    <section class="story-hero">
+        <div class="hero-content">
+            <p>Founded on Fire & Flour</p>
+            <h1>The Artisan Journey</h1>
+        </div>
+    </section>
+
+    <div class="content-wrapper">
+        <div class="story-grid">
+            <div class="story-text">
+                <h2>A Passion Reimagined</h2>
+                <p>It started with a single hand-built stone oven and a passion for the perfect crust. Our founder, <strong>Arjun Varma</strong>, spent years traveling and studying the alchemy of wood, water, and flour.</p>
+                <p>Slice & Stone was born from a desire to bridge the gap between old-world tradition and modern energy. Arjun believes that pizza isn't just a meal—it's a high-heat performance art that brings people together.</p>
+            </div>
+            <div class="story-image">
+                <img src="images/owner.webp" alt="Arjun Varma - Founder of Slice & Stone">
+            </div>
+        </div>
+
+        <div class="story-grid">
+            <div class="story-image" style="order: -1;">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" alt="Chef preparing dough">
+            </div>
+            <div class="story-text">
+                <h2>The 72-Hour Secret</h2>
+                <p>Arjun spent months perfecting our signature dough. Every batch is cold-fermented for exactly 72 hours, resulting in a crust that is airy, complex, and light enough to keep you coming back for a second pie.</p>
+                <p>We don't cut corners. From hand-stretched mozzarella to locally grown basil, Arjun ensures that every ingredient meets the "Stone Standard" before it ever hits the fire.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="values-section">
+        <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem;">The Stone Pillars</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <span class="icon">🔥</span>
+                <h3>Live Fire</h3>
+                <p>Our ovens burn at a constant 900°F using sustainable oak for that signature smokey char Arjun loves.</p>
+            </div>
+            <div class="value-card">
+                <span class="icon">🌿</span>
+                <h3>Local Earth</h3>
+                <p>Sustainability is key. Arjun partners with local Hudson Valley farmers to source seasonal toppings.</p>
+            </div>
+            <div class="value-card">
+                <span class="icon">🤌</span>
+                <h3>Hand Crafted</h3>
+                <p>No machines, no conveyor belts. Every pizza is a unique work of art, shaped by human hands.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">SLICE<span>&</span>STONE</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="story.html">Our Story</a>
+            <a href="order.html">Order Now</a>
+        </div>
+        <p style="color: #666; font-size: 0.8rem;">&copy; 2026 Slice & Stone Artisan Pizzeria. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
